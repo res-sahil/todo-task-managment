@@ -1,0 +1,36 @@
+<div>
+  <h1>To do List </h1>
+  <div class="input">
+    <input type="text" [(ngModel)]="taskTitle" placeholder="Enter the Title">
+    <input type="text" [(ngModel)]="task" placeholder="Enter the task">
+    <button (click)="addTask()"> Add task </button>
+  </div>
+  <table cellpadding="8" cellspacing="0" style="margin-top:20px; border-collapse: collapse; width: 100%;">
+    <thead>
+      <tr>
+        <th>Id</th>
+        <th>Title</th>
+        <th>Task</th>
+        <th>Edit</th>
+        <th>Delete</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for(task of tasklist | searchTitle:searchText; track task.id ) {
+      <tr>
+        <td>{{ task.id }}</td>
+        <td><strong>{{ task.title }}</strong></td>
+        <td>{{ task.task }}</td>
+        <td><button (click)="edittask(task)">Edit</button></td>
+        <td><button (click)="deleteTask(task.id)">Delete</button></td>
+        <td>
+          <button (click)="markCompleted(task)" [ngClass]="task.completed ?'btn_common' : 'btn_complete'">
+            {{ task.completed ? 'Mark as Completed' : 'Task Done' }}
+          </button>
+        </td>
+      </tr>
+      }
+    </tbody>
+  </table>
+</div>
